@@ -40,4 +40,6 @@ public interface OrderMapper extends BaseMapper<Orders> {
      */
     List<Orders> findOrderByPid(int pId);
 
+    List<String> findBookedSlots(@Param("arId") String arId);
+
 }

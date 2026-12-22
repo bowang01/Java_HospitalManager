@@ -1,2 +1,3 @@
 FROM mysql:8.0
 COPY hospital_manager.sql /docker-entrypoint-initdb.d/01-hospital_manager.sql
+COPY hospital_demo_data.sql /docker-entrypoint-initdb.d/02-hospital_demo_data.sql

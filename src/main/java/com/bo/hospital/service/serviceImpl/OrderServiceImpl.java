@@ -16,8 +16,10 @@ import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;
 
 import javax.annotation.Resource;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service("OrderService")
 public class OrderServiceImpl implements OrderService {
@@ -229,32 +231,29 @@ public class OrderServiceImpl implements OrderService {
      * Request appointment time slots
      */
     @Override
-    public HashMap<String, String> findOrderTime(String arId){
+    public HashMap<String, String> findOrderTime(String arId) {
         InputLengthValidator.check("schedule id", arId, InputLengthValidator.SHORT_TEXT);
-        Jedis jedis = jedisPool.getResource();
-        HashMap<String, String> map = (HashMap<String, String>) jedis.hgetAll(arId);
+        Map<String, String> slots = new HashMap<>();
+        slots.put("eTOn", "08:30-09:30");
+        slots.put("nTOt", "09:30-10:30");
+        slots.put("tTOe", "10:30-11:30");
+        slots.put("fTOf", "14:30-15:30");
+        slots.put("fTOs", "15:30-16:30");
+        slots.put("sTOs", "16:30-17:30");
 
-        if(map == null) {
-            map = new HashMap<>();
-            map.put("tTOe", "40");
-            map.put("nTOt", "40");
-            map.put("sTOs", "40");
-            map.put("eTOn", "40");
-            map.put("fTOf", "40");
-            map.put("fTOs", "40");
+        try (Jedis jedis = jedisPool.getResource()) {
+            Map<String, String> remaining = jedis.hgetAll(arId);
+            if (!remaining.keySet().containsAll(slots.keySet())) {
+                List<String> bookedSlots = orderMapper.findBookedSlots(arId);
+                for (Map.Entry<String, String> slot : slots.entrySet()) {
+                    int capacity = Math.max(0, 40 - Collections.frequency(bookedSlots, slot.getValue()));
+                    jedis.hsetnx(arId, slot.getKey(), String.valueOf(capacity));
+                }
+                remaining = jedis.hgetAll(arId);
+            }
+            jedis.expire(arId, 604800);
+            return new HashMap<>(remaining);
         }
-
-        map.putIfAbsent("tTOe", "40");
-        map.putIfAbsent("nTOt", "40");
-        map.putIfAbsent("sTOs", "40");
-        map.putIfAbsent("eTOn", "40");
-        map.putIfAbsent("fTOf", "40");
-        map.putIfAbsent("fTOs", "40");
-
-        jedis.hmset(arId, map);
-        jedis.expire(arId, 604800);
-
-        return map;
     }
     /**
      * Count department appointments for the last 20 days

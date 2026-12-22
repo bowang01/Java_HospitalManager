@@ -127,4 +127,10 @@
 
 
 
+    <select id="findBookedSlots" resultType="String">
+        SELECT SUBSTRING(o.o_start, 12, 11)
+        FROM arrange a
+        JOIN orders o ON o.d_id = a.d_id AND o.o_start LIKE CONCAT(a.ar_time, ' %')
+        WHERE a.ar_id = #{arId}
+    </select>
 </mapper>

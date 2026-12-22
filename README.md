@@ -69,6 +69,18 @@ mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS hospital_manager CHARACTER SE
 mysql -u root -p hospital_manager < hospital_manager.sql
 ```
 
+For a demo database, load the fictional records after creating the schema. The script adds
+patients, doctors, rosters, appointments, occupied and available beds, drugs and exams.
+It uses the database server's current date for appointment and roster dates and preserves
+rows with existing IDs when reapplied.
+
+```bash
+mysql -u root -p hospital_manager < hospital_demo_data.sql
+```
+
+`Dockerfile.mysql` runs both SQL scripts automatically on an empty database volume.
+For an existing demo volume, apply only `hospital_demo_data.sql`.
+
 Default Spring datasource is `root` / `root` on `127.0.0.1:3306`. Override with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
 
 ### 2. Redis
