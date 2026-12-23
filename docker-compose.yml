@@ -1,10 +1,6 @@
 services:
   mysql:
-    image: hospital-mysql:8.0
-    pull_policy: build
-    build:
-      context: .
-      dockerfile: Dockerfile.mysql
+    image: mysql:8.0
     container_name: hospital-mysql
     restart: unless-stopped
 
@@ -35,17 +31,6 @@ services:
       timeout: 5s
       retries: 12
 
-  demo-seed:
-    image: hospital-mysql:8.0
-    pull_policy: never
-    entrypoint: ["/bin/sh", "/usr/local/bin/seed-hospital-demo"]
-    environment:
-      MYSQL_DATABASE: hospital_manager
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-hospital_root_pass}
-    depends_on:
-      mysql:
-        condition: service_healthy
-
   hospitalapi:
     build:
       context: .
@@ -53,8 +38,6 @@ services:
     restart: unless-stopped
 
     depends_on:
-      demo-seed:
-        condition: service_completed_successfully
       mysql:
         condition: service_healthy
       redis:
