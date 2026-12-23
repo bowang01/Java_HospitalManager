@@ -69,20 +69,13 @@ mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS hospital_manager CHARACTER SE
 mysql -u root -p hospital_manager < hospital_manager.sql
 ```
 
-To populate an existing hospital database for testing, load the fictional records into
-its existing schema. The script adds role accounts,
-patients, doctors, rosters, appointments, occupied and available beds, drugs and exams.
-It uses the database server's current date for appointment and roster dates and preserves
-rows with existing IDs when reapplied.
-
-```bash
-mysql -u root -p hospital_manager < hospital_demo_data.sql
-```
-
-`Dockerfile.mysql` runs both SQL scripts on an empty database volume. On deployment,
-`HOSPITAL_DEMO_SEED_ON_STARTUP` enables the API to apply `hospital_demo_data.sql`
-to the existing datasource. Check the import
-result with `docker compose logs hospitalapi`.
+`HOSPITAL_DEMO_SEED_ON_STARTUP=true` enables the API to restore test records in its
+configured database every day at 03:00 Pacific/Auckland. If the API was offline,
+it catches up when it starts. Appointments and rosters are relative to the reset date.
+The reset changes fixture-marked rows and leaves manually created rows and beds
+assigned to real patients or staff in place. Legacy exams and empty beds without
+a reliable fixture marker are preserved and the reset uses dedicated replacements.
+Check the reset result with `docker compose logs hospitalapi`.
 
 Default Spring datasource is `root` / `root` on `127.0.0.1:3306`. Override with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
 
