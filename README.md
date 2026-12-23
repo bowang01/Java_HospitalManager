@@ -79,9 +79,9 @@ mysql -u root -p hospital_manager < hospital_demo_data.sql
 ```
 
 `Dockerfile.mysql` runs both SQL scripts on an empty database volume. On deployment,
-the Compose `demo-seed` service also applies `hospital_demo_data.sql` to an existing
-volume after MySQL is healthy and the original doctor and patient demo accounts are detected.
-Check the import result with `docker compose logs demo-seed`.
+`HOSPITAL_DEMO_SEED_ON_STARTUP` enables the API to apply `hospital_demo_data.sql`
+after detecting the original doctor and patient demo accounts. Check the import
+result with `docker compose logs hospitalapi`.
 
 Default Spring datasource is `root` / `root` on `127.0.0.1:3306`. Override with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
 

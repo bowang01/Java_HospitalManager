@@ -53,6 +53,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hospital_manager?characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-hospital_root_pass}
+      HOSPITAL_DEMO_SEED_ON_STARTUP: "true"
 
       REDIS_HOST: redis
       REDIS_PORT: 6379
