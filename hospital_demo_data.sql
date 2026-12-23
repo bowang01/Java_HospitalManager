@@ -13,6 +13,10 @@ SELECT n FROM sequence_numbers;
 
 START TRANSACTION;
 
+INSERT INTO admini (a_id, a_password, a_name, a_email)
+VALUES (22401990, '123456', 'Demo Administrator', 'admin.demo@example.test')
+ON DUPLICATE KEY UPDATE a_id = admini.a_id;
+
 INSERT INTO doctor
     (d_id, d_name, d_gender, d_phone, d_card, d_email, d_post, d_introduction,
      d_section, d_state, d_price, d_people, d_star, d_avg_star)

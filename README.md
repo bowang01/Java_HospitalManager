@@ -78,8 +78,10 @@ rows with existing IDs when reapplied.
 mysql -u root -p hospital_manager < hospital_demo_data.sql
 ```
 
-`Dockerfile.mysql` runs both SQL scripts automatically on an empty database volume.
-For an existing demo volume, apply only `hospital_demo_data.sql`.
+`Dockerfile.mysql` runs both SQL scripts on an empty database volume. On deployment,
+the Compose `demo-seed` service also applies `hospital_demo_data.sql` to an existing
+volume after MySQL is healthy and the original doctor and patient demo accounts are detected.
+Check the import result with `docker compose logs demo-seed`.
 
 Default Spring datasource is `root` / `root` on `127.0.0.1:3306`. Override with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
 
@@ -112,7 +114,7 @@ Password for all of these is `123456`.
 
 | Role | Account ID | Name |
 | ---- | ---------- | ---- |
-| Admin | `22401717` | Sarah Mitchell |
+| Admin | `22401990` | Demo Administrator |
 | Doctor | `1000` | James Wilson |
 | Patient | `2000` | Liam Thompson |
 
