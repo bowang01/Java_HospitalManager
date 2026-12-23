@@ -69,7 +69,8 @@ mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS hospital_manager CHARACTER SE
 mysql -u root -p hospital_manager < hospital_manager.sql
 ```
 
-For a demo database, load the fictional records after creating the schema. The script adds
+To populate an existing hospital database for testing, load the fictional records into
+its existing schema. The script adds role accounts,
 patients, doctors, rosters, appointments, occupied and available beds, drugs and exams.
 It uses the database server's current date for appointment and roster dates and preserves
 rows with existing IDs when reapplied.
@@ -80,7 +81,7 @@ mysql -u root -p hospital_manager < hospital_demo_data.sql
 
 `Dockerfile.mysql` runs both SQL scripts on an empty database volume. On deployment,
 `HOSPITAL_DEMO_SEED_ON_STARTUP` enables the API to apply `hospital_demo_data.sql`
-after detecting the original doctor and patient demo accounts. Check the import
+to the existing datasource. Check the import
 result with `docker compose logs hospitalapi`.
 
 Default Spring datasource is `root` / `root` on `127.0.0.1:3306`. Override with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
@@ -115,8 +116,8 @@ Password for all of these is `123456`.
 | Role | Account ID | Name |
 | ---- | ---------- | ---- |
 | Admin | `22401990` | Demo Administrator |
-| Doctor | `1000` | James Wilson |
-| Patient | `2000` | Liam Thompson |
+| Doctor | `91000` | Isla Field |
+| Patient | `92000` | Harper Taylor |
 
 ## Testing
 
